@@ -5,6 +5,7 @@ import com.ultramega.appliedflowanalytics.screen.sidebuttons.Granularity;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.LineStyle;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.MonitorItemVisibility;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.ResourceView;
+import com.ultramega.appliedflowanalytics.screen.sidebuttons.ValueScale;
 
 import appeng.api.config.Setting;
 import appeng.api.config.Settings;
@@ -22,6 +23,7 @@ public final class FlowSettings {
 
     public static final Setting<Granularity> GRANULARITY = register("granularity", Granularity.class);
     public static final Setting<LineStyle> LINE_STYLE = register("line_style", LineStyle.class);
+    public static final Setting<ValueScale> VALUE_SCALE = register("value_scale", ValueScale.class);
     public static final Setting<ResourceView> RESOURCE_VIEW = register("resource_view", ResourceView.class);
 
     public static final Setting<MonitorItemVisibility> ITEM_VISIBILITY = register("item_visibility", MonitorItemVisibility.class);
@@ -44,6 +46,7 @@ public final class FlowSettings {
             .registerSetting(Settings.SORT_BY, SortOrder.AMOUNT)
             .registerSetting(GRANULARITY, Granularity.SECOND)
             .registerSetting(LINE_STYLE, LineStyle.EXACT)
+            .registerSetting(VALUE_SCALE, ValueScale.LINEAR)
             .registerSetting(RESOURCE_VIEW, ResourceView.CHANGED)
             .build();
     }

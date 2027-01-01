@@ -25,12 +25,16 @@ import net.minecraft.server.level.ServerLevel;
 public final class FlowHistoryNetworkComponent implements IGridService, IGridServiceProvider {
     public static final int MONITOR_SAMPLES = 200;
 
+    // Samples of long time spans barely change within a second, but take the longest to get
+    private static final int REFRESHES_PER_SAMPLE = 12;
+    private static final int MAX_REFRESH_SECONDS = 10;
+
     private static final Set<FlowHistoryNetworkComponent> ACTIVE = new HashSet<>();
     private static final Map<UUID, FlowHistoryNetworkComponent> OWNERS = new HashMap<>();
 
     private final IGrid network;
     private final Set<FlowHistoryNode> nodes = new HashSet<>();
-    private final Map<Query, FlowSnapshotData.Samples> queries = new HashMap<>();
+    private final Map<Query, CachedSamples> queries = new HashMap<>();
     private final Map<RollingQuery, FlowSnapshotData.FlowTotals> rollingQueries = new HashMap<>();
 
     @Nullable
@@ -39,6 +43,7 @@ public final class FlowHistoryNetworkComponent implements IGridService, IGridSer
     private UUID historyId;
     private boolean resolve = true;
     private boolean recording;
+    private long recordedSeconds;
 
     public FlowHistoryNetworkComponent(final IGrid network, final IStorageService storage) {
         this.network = network;
@@ -99,7 +104,7 @@ public final class FlowHistoryNetworkComponent implements IGridService, IGridSer
             return new FlowSnapshotData.Samples(new long[0], new long[0]);
         }
         return this.queries.computeIfAbsent(new Query(resource, granularity), key ->
-            this.data.getSamples(resource::equals, granularity, MONITOR_SAMPLES));
+            new CachedSamples(this.data.getSamples(resource, granularity, MONITOR_SAMPLES), this.recordedSeconds)).samples();
     }
 
     public FlowSnapshotData.FlowTotals getRollingFlow(final AEKey resource,
@@ -181,7 +186,9 @@ public final class FlowHistoryNetworkComponent implements IGridService, IGridSer
         if (this.recording && this.data != null) {
             this.queries.keySet().removeIf(query -> query.granularity() == Granularity.TICK.getTickAmount());
             if (this.data.tick()) {
-                this.queries.clear();
+                this.recordedSeconds++;
+                this.queries.entrySet().removeIf(query ->
+                    this.recordedSeconds - query.getValue().recordedSeconds() >= getRefreshSeconds(query.getKey().granularity()));
             }
             // All detectors querying the same resource share one rolling sum per recorded tick
             this.rollingQueries.clear();
@@ -189,7 +196,14 @@ public final class FlowHistoryNetworkComponent implements IGridService, IGridSer
         this.nodes.forEach(FlowHistoryNode::tick);
     }
 
+    private static int getRefreshSeconds(final int granularity) {
+        return Math.clamp(granularity / Granularity.SECOND.getTickAmount() / REFRESHES_PER_SAMPLE, 1, MAX_REFRESH_SECONDS);
+    }
+
     private record Query(AEKey resource, int granularity) {
+    }
+
+    private record CachedSamples(FlowSnapshotData.Samples samples, long recordedSeconds) {
     }
 
     private record RollingQuery(AEKey resource, int windowTicks) {

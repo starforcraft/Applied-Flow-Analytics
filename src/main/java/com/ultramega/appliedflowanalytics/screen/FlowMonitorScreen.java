@@ -7,6 +7,7 @@ import com.ultramega.appliedflowanalytics.screen.sidebuttons.GranularitySideButt
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.LineStyleSideButtonWidget;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.MonitorDisplaySideButtonWidget;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.MonitorItemVisibility;
+import com.ultramega.appliedflowanalytics.screen.sidebuttons.ValueScaleSideButtonWidget;
 import com.ultramega.appliedflowanalytics.support.FlowSettings;
 
 import appeng.api.config.RedstoneMode;
@@ -45,6 +46,9 @@ public class FlowMonitorScreen extends AEBaseScreen<FlowMonitorContainerMenu> {
             this.menu
         ));
         this.addToLeftToolbar(new LineStyleSideButtonWidget(
+            this.menu
+        ));
+        this.addToLeftToolbar(new ValueScaleSideButtonWidget(
             this.menu
         ));
     }

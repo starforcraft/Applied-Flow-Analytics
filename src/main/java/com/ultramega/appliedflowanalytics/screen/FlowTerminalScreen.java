@@ -11,6 +11,7 @@ import com.ultramega.appliedflowanalytics.screen.sidebuttons.GranularitySideButt
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.LineStyleSideButtonWidget;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.ResourceView;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.ResourceViewSideButtonWidget;
+import com.ultramega.appliedflowanalytics.screen.sidebuttons.ValueScaleSideButtonWidget;
 import com.ultramega.appliedflowanalytics.support.ResourceRendering;
 import com.ultramega.appliedflowanalytics.util.TickScheduler;
 
@@ -122,6 +123,7 @@ public class FlowTerminalScreen extends AEBaseScreen<FlowTerminalContainerMenu> 
         this.addToLeftToolbar(new ResourceViewSideButtonWidget(container, this::onResourceViewChanged));
         this.addToLeftToolbar(new GranularitySideButtonWidget(container, this::onGranularityChanged));
         this.addToLeftToolbar(new LineStyleSideButtonWidget(container));
+        this.addToLeftToolbar(new ValueScaleSideButtonWidget(container));
 
         this.displayedGranularity = container.getGranularity();
         this.displayedResourceView = container.getResourceView();
@@ -591,6 +593,7 @@ public class FlowTerminalScreen extends AEBaseScreen<FlowTerminalContainerMenu> 
             return;
         }
         this.graph.lineStyle = this.getMenu().getLineStyle();
+        this.graph.setValueScale(this.getMenu().getValueScale());
         if (this.showingDetails) {
             this.renderDetailedGenerationStats(graphics, mouseX, mouseY);
         } else {
