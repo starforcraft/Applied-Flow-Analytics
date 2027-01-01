@@ -7,6 +7,7 @@ import com.ultramega.appliedflowanalytics.screen.sidebuttons.FlowDirection;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.Granularity;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.LineStyle;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.MonitorItemVisibility;
+import com.ultramega.appliedflowanalytics.screen.sidebuttons.ValueScale;
 import com.ultramega.appliedflowanalytics.support.FlowSettings;
 
 import appeng.api.config.RedstoneMode;
@@ -39,6 +40,7 @@ public final class FlowMonitorPart extends AbstractFlowDisplayPart implements IC
     public static final String FLOW_TEXT_TAG = "flow_text";
     public static final String GRANULARITY_TAG = "granularity";
     public static final String LINE_STYLE_TAG = "line_style";
+    public static final String VALUE_SCALE_TAG = "value_scale";
 
     private final ConfigInventory filter = ConfigInventory.configTypes(1).changeListener(this::settingsChanged).build();
     private final IConfigManager configManager = IConfigManager.builder(this::settingsChanged)
@@ -47,6 +49,7 @@ public final class FlowMonitorPart extends AbstractFlowDisplayPart implements IC
         .registerSetting(FlowSettings.FLOW_TEXT, FlowDirection.NET)
         .registerSetting(FlowSettings.GRANULARITY, Granularity.SECOND)
         .registerSetting(FlowSettings.LINE_STYLE, LineStyle.EXACT)
+        .registerSetting(FlowSettings.VALUE_SCALE, ValueScale.LINEAR)
         .build();
     private boolean loadingData;
     @Nullable
@@ -148,6 +151,14 @@ public final class FlowMonitorPart extends AbstractFlowDisplayPart implements IC
 
     public void setLineStyle(final LineStyle value) {
         this.configManager.putSetting(FlowSettings.LINE_STYLE, Objects.requireNonNull(value));
+    }
+
+    public ValueScale getValueScale() {
+        return this.configManager.getSetting(FlowSettings.VALUE_SCALE);
+    }
+
+    public void setValueScale(final ValueScale value) {
+        this.configManager.putSetting(FlowSettings.VALUE_SCALE, Objects.requireNonNull(value));
     }
 
     @Override

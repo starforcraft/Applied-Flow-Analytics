@@ -53,7 +53,7 @@ class FlowSnapshotPersistenceTest {
         bindFixtureComponents(Fluids.LAVA.builtInRegistryHolder());
     }
 
-    private static void bindFixtureComponents(final Holder.Reference<?> holder) {
+    static void bindFixtureComponents(final Holder.Reference<?> holder) {
         if (!holder.areComponentsBound()) {
             holder.bindComponents(DataComponentMap.EMPTY);
         }

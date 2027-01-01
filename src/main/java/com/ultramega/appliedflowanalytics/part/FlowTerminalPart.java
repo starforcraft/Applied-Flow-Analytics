@@ -4,6 +4,7 @@ import com.ultramega.appliedflowanalytics.container.FlowTerminalContainerMenu;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.Granularity;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.LineStyle;
 import com.ultramega.appliedflowanalytics.screen.sidebuttons.ResourceView;
+import com.ultramega.appliedflowanalytics.screen.sidebuttons.ValueScale;
 import com.ultramega.appliedflowanalytics.support.FlowSettings;
 
 import appeng.api.config.Settings;
@@ -72,6 +73,14 @@ public final class FlowTerminalPart extends AbstractFlowDisplayPart {
 
     public void setLineStyle(final LineStyle value) {
         this.configManager.putSetting(FlowSettings.LINE_STYLE, Objects.requireNonNull(value));
+    }
+
+    public ValueScale getValueScale() {
+        return this.configManager.getSetting(FlowSettings.VALUE_SCALE);
+    }
+
+    public void setValueScale(final ValueScale value) {
+        this.configManager.putSetting(FlowSettings.VALUE_SCALE, Objects.requireNonNull(value));
     }
 
     public ResourceView getResourceView() {
